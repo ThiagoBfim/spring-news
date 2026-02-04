@@ -1,6 +1,8 @@
 package com.bomfim.spring.service;
 
 import com.bomfim.spring.model.Application;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.resilience.annotation.ConcurrencyLimit;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -13,14 +15,22 @@ import java.util.concurrent.CompletableFuture;
 @Service
 public class ApplicationService {
 
+    private final HttpServletRequest httpServletRequest;
+
+    public ApplicationService(HttpServletRequest httpServletRequest) {
+        this.httpServletRequest = httpServletRequest;
+    }
+
     @Async("asyncExecutor")
     @ConcurrencyLimit(100)
     public CompletableFuture<List<Application>> findAll() {
+        System.out.println(httpServletRequest.getHeader("X-Version"));
         return getApplication();
     }
 
     @Async("asyncExecutor")
     public CompletableFuture<List<Application>> findAllWithoutLimit() {
+        System.out.println(httpServletRequest.getHeader("X-Version"));
         return getApplication();
     }
 
